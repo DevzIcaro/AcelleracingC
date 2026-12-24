@@ -25,6 +25,10 @@ Regras dadas pelo Ícaro. Valem pra qualquer IA que trabalhe no Acceleracing.
 - **Supervisor:** fica de olho em alucinação e cobra o codificador pra seguir os padrões corretos e os limites definidos pelo Ícaro.
 - **Tecnologia nova:** toda tecnologia pesquisada e aplicada é notificada com: o que é, por que está entrando, prós e contras, por que foi pensada pro sistema e comparação com o que o projeto já tem.
 
+## Sessões
+
+- Uma tarefa por sessão (aprovado em 23/12/2026): fica mais fácil revisar e gasta menos uso.
+
 ## Como manter este cofre
 
 - Começar toda sessão lendo [[00 Estado atual]].

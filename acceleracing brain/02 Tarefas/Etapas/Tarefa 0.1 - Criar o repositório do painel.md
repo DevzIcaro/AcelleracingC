@@ -3,7 +3,7 @@ tags: [tarefa, status/andamento]
 ---
 # Tarefa 0.1 - Criar o repositório do painel
 
-**Etapa:** Etapa 0 — Preparação · **Status:** Em andamento
+**Etapa:** Etapa 0 — Preparação · **Status:** Em andamento (repositório criado; falta o README)
 
 Criar o repositório do painel
 

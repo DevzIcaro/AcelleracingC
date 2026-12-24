@@ -37,9 +37,13 @@ Primeira nota a ler em qualquer sessão. Atualizada em 22/12/2026.
 
 Feito, em andamento e a fazer, tarefa por tarefa: [[Andamento]]
 
+## Direção (23/12/2026)
+
+Primeiro construir o sistema e validar só com o celular (PWA, T30, T38). Hardware (caixa do GPS, sensores de pneu) entra depois, como upgrade, um de cada vez.
+
 ## Próximo
 
-1. Resolver o login do GitHub e publicar esta pasta como repositório **privado** (T39).
+1. Repositório privado criado no GitHub e aparecendo no Claude Code do celular (23/12/2026). Falta o README curto da tarefa 0.1.
 2. Etapa 0 de [[Tarefas]]: projeto C++ no PlatformIO com ambiente de PC (0.3), esteira de teste (0.4), gravar voltas reais de GPS (0.5).
 4. Pergunta aberta que resta: mínimo do site (etapa 3).
 

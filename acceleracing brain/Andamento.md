@@ -7,6 +7,7 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 ## Feito
 
+- Direção: validar primeiro só com o celular; hardware depois
 - Decisões do painel (T1–T42) e do site (S1–S51) → [[Painel - Decisões técnicas]] · [[Site - Decisões técnicas]]
 - Cofre do Obsidian criado e organizado (22/12/2026)
 - Hospedagem do app de teste definida: Cloudflare Pages ([[T42 - Hospedagem do app de teste (PWA)|T42]])
@@ -18,7 +19,7 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 ## Em andamento
 
-- [[Tarefa 0.1 - Criar o repositório do painel]] (falta resolver o login do GitHub)
+- [[Tarefa 0.1 - Criar o repositório do painel]]: repositório privado criado (23/12/2026); falta o README curto
 
 ## A fazer
 

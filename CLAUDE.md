@@ -8,7 +8,7 @@ Dono do projeto: Ícaro. Ele decide **o quê**; o agente propõe **o como**.
 1. Ler `acceleracing brain/00 Estado atual.md`.
 2. Ler `acceleracing brain/00 Regras do projeto.md`.
 3. Consultar as decisões em `acceleracing brain/01 Decisões/` (T = painel, S = site) e a tarefa em `acceleracing brain/02 Tarefas/Tarefas.md`.
-4. Trabalhar **uma tarefa por vez**, na ordem das Tarefas.
+4. **Uma tarefa por sessão**, na ordem das Tarefas. Terminou a tarefa, encerra a sessão.
 
 ## Regras que nunca mudam
 
