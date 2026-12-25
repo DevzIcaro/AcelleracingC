@@ -149,6 +149,26 @@ std::vector<PontoGps> gravar(const Caminho& caminho, const AjustesDoGps& ajustes
     }
 }
 
+std::vector<PontoGps> gravarVoltas(const Caminho& volta, const std::vector<double>& velocidades,
+                                   const AjustesDoGps& ajustes) {
+    ErroDoGps erro(ajustes);
+    std::vector<PontoGps> pontos;
+    const double tamanho = comprimentoDoCaminho(volta);
+    double inicioDaVolta = 0.0;
+    int leitura = 0;
+    for (const double velocidade : velocidades) {
+        const double fimDaVolta = inicioDaVolta + tamanho / velocidade;
+        for (;; ++leitura) {
+            const double segundos = leitura / ajustes.leiturasPorSegundo;
+            if (segundos >= fimDaVolta) break;
+            const double metros = (segundos - inicioDaVolta) * velocidade;
+            pontos.push_back(montarPonto(posicaoEm(volta, metros), erro, segundos, velocidade));
+        }
+        inicioDaVolta = fimDaVolta;
+    }
+    return pontos;
+}
+
 std::vector<PontoGps> gravarParado(double segundos, const AjustesDoGps& ajustes) {
     ErroDoGps erro(ajustes);
     std::vector<PontoGps> pontos;

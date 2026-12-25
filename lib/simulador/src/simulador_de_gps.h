@@ -43,6 +43,10 @@ Caminho kartodromo();
 
 std::vector<acceleracing::PontoGps> gravar(const Caminho& caminho,
                                            const AjustesDoGps& ajustes);
+// Uma volta pra cada velocidade da lista (a velocidade dos ajustes é ignorada).
+std::vector<acceleracing::PontoGps> gravarVoltas(const Caminho& volta,
+                                                 const std::vector<double>& velocidades,
+                                                 const AjustesDoGps& ajustes);
 std::vector<acceleracing::PontoGps> gravarParado(double segundos,
                                                  const AjustesDoGps& ajustes);
 

@@ -53,6 +53,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 | T41 | Ferramentas de desenvolvimento | PlatformIO pra compilar e gravar no ESP32, com o ambiente native pra rodar o núcleo no PC; Unity pros testes; GitHub Actions pra esteira de teste (T31); Emscripten pra compilar o núcleo em WebAssembly e rodar no PWA (T30, T38) | Explicadas na conversa e aprovadas. A hospedagem do PWA ficou em aberto: o GitHub Pages grátis só publica repositório público, e o T39 é privado. |
 | T42 | Hospedagem do app de teste (PWA) | Cloudflare Pages, no plano grátis, publicando a partir do repositório privado (T39). Dá o HTTPS que o navegador exige pra liberar o GPS | O projeto já usa a Cloudflare em tudo (T20, S17), e o GitHub Pages grátis só publica repositório público. |
 | T43 | Lacre por assinatura digital, chave própria de cada aparelho | O lacre do T22 deixa de ser HMAC e passa a ser uma assinatura digital, em todos os aparelhos (celular e placa). No primeiro uso, com internet, o aparelho gera um par de chaves: a privada fica só no aparelho (no celular, guardada pela WebCrypto do navegador como não exportável) e a pública vai pro site, ligada à conta, contando como mais um painel (S46). No fim de cada sessão o aparelho assina o CSV, e a assinatura vai na última linha junto com o ID da sessão (T36, formato igual). O site confere com a chave pública daquele aparelho e também confere se a sessão é fisicamente possível (velocidade, saltos de posição, tempo de volta). Se a chave do celular se perder, o aparelho é cadastrado de novo e as sessões antigas continuam válidas | No PWA, um HMAC deixaria a mesma chave no código pra todo mundo; com chave por aparelho, um vazamento atinge só aquele aparelho, o site não guarda segredo e a assinatura funciona offline. Um jeito só de conferir pra celular e placa. |
+| T44 | Largada automática em circuito novo | Num circuito novo, o sistema coloca a linha de largada sozinho, uns 10 metros depois do ponto onde a volta fechou (T12). Quando a volta fecha, aparece um aviso pro piloto posicionar a largada no lugar correto. Ele pode corrigir depois, e os tempos são recalculados (T24) | A sessão já marca tempo desde a primeira volta, e o aviso lembra o piloto de acertar a largada. |
 
 **Ideia aprovada:** suavizar o traçado na tela por interpolação entre os pontos do GPS, já que o NEO-M8N chega a uns 10 leituras por segundo.
 
@@ -119,6 +120,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 - [[T41 - Ferramentas de desenvolvimento]]
 - [[T42 - Hospedagem do app de teste (PWA)]]
 - [[T43 - Lacre por assinatura digital, chave própria de cada aparelho]]
+- [[T44 - Largada automática em circuito novo]]
 
 ---
 Voltar: [[00 Estado atual]] · [[00 Regras do projeto]] · [[06 Sem decisão]]

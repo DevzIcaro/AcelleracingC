@@ -9,7 +9,7 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 - [[Tarefa 0.1 - Criar o repositório do painel]] (24/12/2026)
 - Direção: validar primeiro só com o celular; hardware depois
-- Decisões do painel (T1–T43) e do site (S1–S52) → [[Painel - Decisões técnicas]] · [[Site - Decisões técnicas]]
+- Decisões do painel (T1–T44) e do site (S1–S52) → [[Painel - Decisões técnicas]] · [[Site - Decisões técnicas]]
 - Cofre do Obsidian criado e organizado (22/12/2026)
 - Hospedagem do app de teste definida: Cloudflare Pages ([[T42 - Hospedagem do app de teste (PWA)|T42]])
 - Estudos de hardware (hipotéticos) → [[Kit celular como display]] · [[Nó sem fio do pneu]]
@@ -23,8 +23,9 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 ## Em andamento
 
-- [[Tarefa 0.4 - Esteira de teste (CI)]]: falta colocar o `testes.yml` em `.github/workflows/` e ver passar no GitHub
+- [[Tarefa 0.4 - Esteira de teste (CI)]]: arquivo no lugar e com commit; falta ver passar na aba Actions
 - [[Tarefa 1.3 - Fechar a volta e cadastrar o circuito]]: funciona simulado; falta a gravação real
+- [[Tarefa 1.4 - Linha de largada e tempo de volta]]: funciona simulado; falta a gravação real
 - Próxima: [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]], que depende do Ícaro ir pra pista
 
 ## A fazer
@@ -36,7 +37,6 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 **Etapa 1 — Núcleo do painel em C++ (sem hardware)**
 
-- [[Tarefa 1.4 - Linha de largada e tempo de volta]]
 - [[Tarefa 1.5 - Numeração de circuito novo]]
 - [[Tarefa 1.6 - Contorno suavizado do circuito]]
 - [[Tarefa 1.7 - Cadastros em tabela]]
