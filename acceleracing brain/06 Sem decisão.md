@@ -5,8 +5,7 @@ Tudo o que foi sugerido ou está pendente e ainda não foi aprovado. Nada daqui 
 ## Painel
 
 - Outras formas de passar os dados pro site, inclusive analógicas (pensamento pra frente).
-- Lacre no celular (T22, T32): num app de navegador a chave do lacre pode ser extraída; o lacre fica mais fraco que na placa. Opções: app Android (Capacitor) com a chave no Keystore, que também detecta localização falsa, ou marcar a sessão do celular como "não lacrada" (sem XP, S48).
-- Site conferir se a sessão é fisicamente possível (velocidade, saltos de posição, tempo de volta).
+- XP e selo das sessões do celular (T43, S48): selos diferentes ("lacrada (placa)", "assinada (celular)") e se as sessões do celular valem XP.
 - Criptografia da memória e secure boot do ESP32, pra proteger a chave da placa.
 - Painel profissional (T32): o código não roda nesses aparelhos; o caminho seria o site importar os arquivos exportados por eles. Pesquisar formatos.
 - Os sensores dos pneus sem fio, por ESP-NOW, em vez de por cabo CAN (estudo em [[Nó sem fio do pneu]]). Hoje o painel prevê os sensores ligados por cabo (T1, T2).

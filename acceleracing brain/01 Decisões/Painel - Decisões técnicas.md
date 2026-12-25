@@ -31,7 +31,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 | T19 | Opções de clima | Na seleção (T11), o clima tem as opções: ensolarado, nublado, chuva, pista seca e pista molhada. Por enquanto, o piloto escolhe uma opção só. O clima escolhido é gravado no CSV, porque é um dado que precisa ser computado | Separar a média de desgaste por situação no site (S11). |
 | T20 | Envio pro servidor via Cloudflare | Quando o painel manda dados pro servidor, a conexão passa pela Cloudflare, igual ao sistema web (S17 do site) | Cloudflare é prioridade em tudo que chega no servidor. |
 | T21 | **DESTAQUE: envio seguro (TLS) só com a sessão encerrada** | A conexão segura (TLS) com o servidor só é aberta no box, com a sessão encerrada. Ordem obrigatória: 1) fecha o arquivo da sessão no cartão; 2) para as tarefas da pista (cálculo de volta, leitura do CAN, fila do cartão); 3) liga o Wi-Fi; 4) abre a conexão, manda o CSV e fecha, liberando a memória. Durante o envio rodam só a tela num menu simples, o Wi-Fi e o envio. Na pista, o TLS não existe | O TLS pede uns 40 a 50 KB de RAM no pico, e o ESP32 tem uns 300 KB livres. Com a sessão encerrada, nada disputa memória e o CSV não sai pela metade. |
-| T22 | Assinatura do CSV | Ao criar o CSV de cada sessão, a placa grava uma assinatura do arquivo, feita com uma chave secreta guardada só na placa (HMAC), como um lacre: se alguém mudar qualquer número, o lacre quebra, e ninguém consegue refazer sem a chave. Assim o piloto pode passar o CSV por pendrive tranquilo. Cada painel tem a sua chave individual, e o site sabe qual é a de cada um: se uma vazar, só aquele painel fica comprometido e só a chave dele é trocada. O site usa essa assinatura pra saber se um CSV é o mesmo arquivo e recusar os que foram alterados (S41 do site) | A sessão não pode ser editada; um CSV alterado fora do site não pode entrar como se fosse o original. |
+| T22 | Assinatura do CSV | Ao criar o CSV de cada sessão, a placa grava uma assinatura do arquivo, feita com uma chave secreta guardada só na placa (HMAC), como um lacre: se alguém mudar qualquer número, o lacre quebra, e ninguém consegue refazer sem a chave. Assim o piloto pode passar o CSV por pendrive tranquilo. Cada painel tem a sua chave individual, e o site sabe qual é a de cada um: se uma vazar, só aquele painel fica comprometido e só a chave dele é trocada. O site usa essa assinatura pra saber se um CSV é o mesmo arquivo e recusar os que foram alterados (S41 do site) Atualizado pelo T43: o HMAC foi trocado por assinatura digital com chave própria de cada aparelho. | A sessão não pode ser editada; um CSV alterado fora do site não pode entrar como se fosse o original. |
 | T23 | Atualização da placa (OTA) | Prioridade pro Wi-Fi: a versão nova fica no servidor, e quando a placa conecta no box, ela baixa e instala sozinha, pelo túnel da Cloudflare. Se der problema no meio da instalação, a placa volta sozinha pra versão anterior. Plano B: USB. O código em C++ também fica guardado no servidor | Prático quando tiver várias placas; o USB continua como alternativa (como já era a ideia de USB + OTA). |
 | T24 | Editar circuito pela página da placa | Pela página da placa dá pra editar o nome do circuito e a largada (posição da linha de largada/chegada). Redefinir setores fica pra depois. Se a largada for corrigida dentro do mesmo circuito (ex.: estava no ponto A da reta e passou pro ponto B, o correto), todas as sessões já gravadas nesse circuito têm os tempos de volta recalculados com a largada nova. Isso não mexe no CSV lacrado: o recálculo usa os pontos reais do GPS, que continuam iguais | Ajustar o circuito no próprio kartódromo, sem depender do site; de primeira, só largada e nome. |
 | T25 | Circuito inverso | Num circuito que já foi corrido, dá pra escolher a opção “circuito inverso” (sentido anti-horário em vez de horário, ou vice-versa) e definir onde fica a largada nesse sentido. Ele vira um circuito próprio, ligado ao original, com o nome do original mais “inverso” (ex.: “Circuito de Nürburgring inverso”) | No sentido inverso a largada pode mudar, e os tempos não são comparáveis com o sentido original. |
@@ -52,6 +52,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 | T40 | Colunas a mais no CSV | Entram no formato 1 (T37): no cabeçalho, a versão do programa e o fuso usado; nas linhas de dados, a precisão da posição em metros | A precisão mostra se o ponto é confiável; a versão e o fuso ajudam a entender de onde e como o arquivo foi gerado. |
 | T41 | Ferramentas de desenvolvimento | PlatformIO pra compilar e gravar no ESP32, com o ambiente native pra rodar o núcleo no PC; Unity pros testes; GitHub Actions pra esteira de teste (T31); Emscripten pra compilar o núcleo em WebAssembly e rodar no PWA (T30, T38) | Explicadas na conversa e aprovadas. A hospedagem do PWA ficou em aberto: o GitHub Pages grátis só publica repositório público, e o T39 é privado. |
 | T42 | Hospedagem do app de teste (PWA) | Cloudflare Pages, no plano grátis, publicando a partir do repositório privado (T39). Dá o HTTPS que o navegador exige pra liberar o GPS | O projeto já usa a Cloudflare em tudo (T20, S17), e o GitHub Pages grátis só publica repositório público. |
+| T43 | Lacre por assinatura digital, chave própria de cada aparelho | O lacre do T22 deixa de ser HMAC e passa a ser uma assinatura digital, em todos os aparelhos (celular e placa). No primeiro uso, com internet, o aparelho gera um par de chaves: a privada fica só no aparelho (no celular, guardada pela WebCrypto do navegador como não exportável) e a pública vai pro site, ligada à conta, contando como mais um painel (S46). No fim de cada sessão o aparelho assina o CSV, e a assinatura vai na última linha junto com o ID da sessão (T36, formato igual). O site confere com a chave pública daquele aparelho e também confere se a sessão é fisicamente possível (velocidade, saltos de posição, tempo de volta). Se a chave do celular se perder, o aparelho é cadastrado de novo e as sessões antigas continuam válidas | No PWA, um HMAC deixaria a mesma chave no código pra todo mundo; com chave por aparelho, um vazamento atinge só aquele aparelho, o site não guarda segredo e a assinatura funciona offline. Um jeito só de conferir pra celular e placa. |
 
 **Ideia aprovada:** suavizar o traçado na tela por interpolação entre os pontos do GPS, já que o NEO-M8N chega a uns 10 leituras por segundo.
 
@@ -60,11 +61,10 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 ## Sem decisão
 
 - [ ] **Pensamento pra frente (não é pra agora):** outras formas de passar os dados pro site, inclusive analógicas, que talvez dê pra fazer mais pra frente.
-- [ ] **Lacre no celular (T22 e T32):** num app de navegador, a chave secreta do lacre pode ser extraída, então o lacre fica mais fraco no celular do que na placa. Definir como tratar.
 - [ ] **Painel profissional (T32):** o código não roda em painéis profissionais, que são fechados. A ligação possível seria o site importar os arquivos que eles exportam; precisa pesquisar o formato de cada marca.
-- [ ] **Celular e lacre (T22, T36):** app Android (Capacitor) com a chave no Keystore, que também detecta localização falsa, passando de plano B a plano principal no celular? E o site conferir se a sessão é fisicamente possível (velocidade, saltos de posição, tempo de volta)? Sugestões.
 - [ ] **Proteção da memória da placa (T22):** ligar a criptografia da memória e o secure boot do ESP32, pra chave não ser lida de quem tiver a placa na mão. Sugestão.
 - [ ] **Pensar no futuro (T37):** colunas de satélites e direção no CSV.
+- [ ] **XP e selo das sessões do celular (T43, S48):** a chave no celular protege menos que a da placa. Decidir se o site mostra selos diferentes (“lacrada (placa)” e “assinada (celular)”) e se as sessões do celular valem XP.
 
 ## Pontos de atenção nos testes
 
@@ -72,6 +72,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 
 - [ ] **Supervisor travado:** testar se o timer recria só o supervisor e se o resto do sistema continua rodando sem reiniciar a placa.
 - [ ] **Memória no envio com TLS (T21):** medir com logs o uso de RAM durante o envio e confirmar que o CSV chega inteiro.
+
 
 ## Notas separadas (pro grafo)
 
@@ -117,6 +118,7 @@ Bibliotecas e ferramentas que somem ao projeto podem ser sugeridas, mas entram m
 - [[T40 - Colunas a mais no CSV]]
 - [[T41 - Ferramentas de desenvolvimento]]
 - [[T42 - Hospedagem do app de teste (PWA)]]
+- [[T43 - Lacre por assinatura digital, chave própria de cada aparelho]]
 
 ---
 Voltar: [[00 Estado atual]] · [[00 Regras do projeto]] · [[06 Sem decisão]]

@@ -16,6 +16,8 @@ Base pra montar os termos de uso e a política de privacidade, juntando o que j�
 
 **Aparelho usado na sessão (T32, T33):** o sistema identifica se os dados vêm de uma placa ou de um celular, pedindo permissão antes, e grava no CSV de qual aparelho e de qual fonte de GPS vieram. Ponto a confirmar com alguém da área: se essa informação do aparelho conta como dado pessoal.
 
+**Chave do aparelho (T43):** no primeiro uso, cada aparelho gera um par de chaves e a chave pública fica guardada no site, ligada à conta, pra conferir a assinatura das sessões. A chave privada nunca sai do aparelho. Ponto a confirmar com alguém da área: se essa chave pública ligada à conta conta como dado pessoal.
+
 **Cookies:** o site lê cookies dos usuários, então precisa de aviso de cookies.
 
 ## 2. Pra que os dados são usados

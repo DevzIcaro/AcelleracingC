@@ -5,7 +5,7 @@ Primeira nota a ler em qualquer sessão. Atualizada em 22/12/2026.
 ## Onde o projeto está
 
 - Projeto ainda teórico: nenhum hardware comprado, nenhuma linha de código escrita.
-- Decisões aprovadas do painel: T1 a T42 → [[Painel - Decisões técnicas]]
+- Decisões aprovadas do painel: T1 a T43 → [[Painel - Decisões técnicas]]
 - T32 (22/12/2026): sistema híbrido. Detecta se o GPS chega em UBX (tem placa) ou usa o que o dispositivo tiver (ex.: celular), pedindo permissão pra identificar o dispositivo. Código em núcleo + adaptadores + alvos.
 - T33 (22/12/2026): o CSV grava de qual aparelho e fonte de GPS vieram os dados. Identificação do aparelho entrou nos termos de uso.
 - T34 (22/12/2026): mesmas colunas no CSV pra todo aparelho; UBX decodificado em colunas; o que não der pra preencher fica vazio; nome do aparelho sempre no cabeçalho. Lista completa do formato 1 em aprovação.
@@ -17,6 +17,7 @@ Primeira nota a ler em qualquer sessão. Atualizada em 22/12/2026.
 - T40: precisão da posição, versão do programa e fuso entram no CSV.
 - T41: ferramentas aprovadas: PlatformIO (com ambiente native), Unity, GitHub Actions, Emscripten.
 - T42: app de teste hospedado no Cloudflare Pages.
+- T43 (24/12/2026): o lacre vira assinatura digital com chave própria de cada aparelho (celular e placa), no lugar do HMAC.
 - CLAUDE.md escrito na raiz do repositório (22/12/2026).
 - Agentes aprovados: orquestrador, codificador e supervisor → [[00 Regras do projeto]]
 - Decisões aprovadas do site: S1 a S51 → [[Site - Decisões técnicas]]

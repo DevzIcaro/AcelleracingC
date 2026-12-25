@@ -92,6 +92,7 @@ Nome `AAAA-MM-DD_HH-MM_Piloto_Circuito_acceleracing.csv`, sem espaço nem acento
 Pronto quando: teste gera o arquivo com nome e cabeçalho certos.
 
 **1.10 Lacre do CSV (HMAC) — T22**
+**Atualizado (T43):** o lacre agora é assinatura digital com chave própria de cada aparelho, no lugar do HMAC.
 Assinar o CSV com a chave do painel e conferir a assinatura. Aqui usa uma chave de teste.
 Pronto quando: teste mostra que o lacre confere no original e quebra se um número mudar.
 
