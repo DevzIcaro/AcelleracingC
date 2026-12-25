@@ -41,7 +41,8 @@ o que é · por que está entrando · prós e contras · por que foi pensada pro
 ## Ferramentas (T41)
 
 PlatformIO (ambiente `native` pro PC) · Unity (testes) · GitHub Actions (esteira, T31) · Emscripten (núcleo no PWA).
-Comandos de compilar e testar: **a definir na tarefa 0.3** — atualizar esta seção quando existirem.
+Rodar os testes no PC: `pio test -e native` (a partir da raiz do repositório).
+Comando de compilar pra placa: **a definir na etapa 6**.
 
 ## Código
 

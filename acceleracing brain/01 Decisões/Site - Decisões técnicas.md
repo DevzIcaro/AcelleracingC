@@ -59,6 +59,7 @@ Registro do grill me do site, que integra com o Painel Acceleracing e recebe os 
 | S49 | Leitura dos formatos de CSV | O site lê a versão do formato no cabeçalho de cada CSV (T29 do painel) e mantém um leitor pra cada versão, então arquivo antigo continua abrindo sempre | Nada quebra quando o formato mudar no futuro. |
 | S50 | Monitoramento do servidor | UptimeRobot no plano gratuito, rodando na nuvem deles: checa o site e manda alerta quando ele cai. Plano grátis: 50 monitores, checagem a cada 5 minutos. Os termos atuais (conferidos em 16/12/2026) dizem que o UptimeRobot pode ser usado pra qualquer fim, inclusive comercial; o uso segue a política de uso justo deles | Saber que o site caiu antes dos pilotos; fora do servidor, ele continua avisando mesmo se o servidor cair. Só vai ser usado pra isso. |
 | S51 | Esteira de teste de código | Sempre ter testes automáticos do código, rodando a cada mudança (CI). Vale pro site e pro painel (T31 do painel). | Com IA escrevendo rápido, o teste é o que pega o erro na hora, antes de seguir. |
+| S52 | Selos de confiança da sessão | O site mostra um ícone diferente pra cada nível de confiança da sessão: “lacrada (placa)” e “assinada (celular)” (T43 do painel). Se as sessões do celular valem XP (S48) ainda não foi decidido | A chave no celular protege menos que a da placa; o selo deixa isso claro pra quem vê a sessão. |
 
 ## Regras por tipo de conta
 
@@ -118,6 +119,7 @@ Papéis que dependem da situação, não do tipo de conta:
 - [ ] **Termos de uso:** o rascunho está no doc "Acceleracing - Rascunho dos termos de uso e privacidade". Regra: avisos de vez em quando pros usuários, e sempre que algo tocar na LGPD, perguntar se o usuário permite.
 - [ ] **Dados de menores (S30):** formulário enxuto (criança: nome e data de nascimento; responsável: nome, e-mail, celular, parentesco, CPF opcional) e consentimento por código. Confirmar com alguém da área.
 
+
 ## Notas separadas (pro grafo)
 
 - [[S1 - Como os dados chegam do painel no site]]
@@ -171,6 +173,7 @@ Papéis que dependem da situação, não do tipo de conta:
 - [[S49 - Leitura dos formatos de CSV]]
 - [[S50 - Monitoramento do servidor]]
 - [[S51 - Esteira de teste de código]]
+- [[S52 - Selos de confiança da sessão]]
 
 ---
 Voltar: [[00 Estado atual]] · [[00 Regras do projeto]] · [[06 Sem decisão]]

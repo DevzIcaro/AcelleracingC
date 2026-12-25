@@ -1,10 +1,10 @@
 # Estado atual
 
-Primeira nota a ler em qualquer sessão. Atualizada em 22/12/2026.
+Primeira nota a ler em qualquer sessão. Atualizada em 24/12/2026.
 
 ## Onde o projeto está
 
-- Projeto ainda teórico: nenhum hardware comprado, nenhuma linha de código escrita.
+- Projeto ainda teórico: nenhum hardware comprado. Código começou em 24/12/2026, pelo núcleo em C++.
 - Decisões aprovadas do painel: T1 a T43 → [[Painel - Decisões técnicas]]
 - T32 (22/12/2026): sistema híbrido. Detecta se o GPS chega em UBX (tem placa) ou usa o que o dispositivo tiver (ex.: celular), pedindo permissão pra identificar o dispositivo. Código em núcleo + adaptadores + alvos.
 - T33 (22/12/2026): o CSV grava de qual aparelho e fonte de GPS vieram os dados. Identificação do aparelho entrou nos termos de uso.
@@ -17,6 +17,7 @@ Primeira nota a ler em qualquer sessão. Atualizada em 22/12/2026.
 - T40: precisão da posição, versão do programa e fuso entram no CSV.
 - T41: ferramentas aprovadas: PlatformIO (com ambiente native), Unity, GitHub Actions, Emscripten.
 - T42: app de teste hospedado no Cloudflare Pages.
+- S52 (24/12/2026): selos de confiança no site, "lacrada (placa)" e "assinada (celular)". XP do celular ainda em aberto.
 - T43 (24/12/2026): o lacre vira assinatura digital com chave própria de cada aparelho (celular e placa), no lugar do HMAC.
 - CLAUDE.md escrito na raiz do repositório (22/12/2026).
 - Agentes aprovados: orquestrador, codificador e supervisor → [[00 Regras do projeto]]
@@ -42,10 +43,15 @@ Feito, em andamento e a fazer, tarefa por tarefa: [[Andamento]]
 
 Primeiro construir o sistema e validar só com o celular (PWA, T30, T38). Hardware (caixa do GPS, sensores de pneu) entra depois, como upgrade, um de cada vez.
 
+## Validação (24/12/2026)
+
+Primeiro na cidade, num mini circuito. Kartódromo em breve.
+
 ## Próximo
 
-1. Repositório privado criado no GitHub e aparecendo no Claude Code do celular (23/12/2026). Falta o README curto da tarefa 0.1.
-2. Etapa 0 de [[Tarefas]]: projeto C++ no PlatformIO com ambiente de PC (0.3), esteira de teste (0.4), gravar voltas reais de GPS (0.5).
+1. Colocar o `testes.yml` em `.github/workflows/`, commit e push; ver a esteira passar no GitHub. Isso confirma a 0.3 e a 0.4.
+2. [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]]: gravar voltas reais. As tarefas 1.3 e 1.4 dependem dessa gravação.
+3. Ícaro revisar as tarefas 1.1 e 1.2 (código em `lib/nucleo/`).
 4. Pergunta aberta que resta: mínimo do site (etapa 3).
 
 ## Pendente / sem decisão

@@ -1,9 +1,9 @@
 ---
-tags: [tarefa, status/afazer]
+tags: [tarefa, status/revisao]
 ---
 # Tarefa 1.1 - Estrutura de dados do ponto de GPS e da sessão
 
-**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** A fazer
+**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** Feito, aguardando revisão (24/12/2026). Arquivos: `lib/nucleo/src/ponto_gps.h`, `lib/nucleo/src/sessao.h`, `test/test_dados/`
 
 Estrutura de dados do ponto de GPS e da sessão
 

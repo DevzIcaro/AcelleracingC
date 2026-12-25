@@ -1,0 +1,34 @@
+# Esteira de teste (tarefa 0.4, T31).
+# A cada push e a cada PR, o GitHub roda todos os testes da pasta test/.
+# Se um teste falhar, a mudança aparece com um X vermelho.
+
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+# A esteira só precisa ler o código, nunca alterar o repositório.
+permissions:
+  contents: read
+
+jobs:
+  nucleo:
+    name: Núcleo C++ no PC
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Preparar o Python (o PlatformIO roda nele)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Versão fixa, pra esteira não mudar de comportamento sozinha.
+      - name: Instalar o PlatformIO
+        run: pip install platformio==6.2.0
+
+      - name: Rodar os testes
+        run: pio test -e native

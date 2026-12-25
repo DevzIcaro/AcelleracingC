@@ -7,34 +7,35 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 ## Feito
 
+- [[Tarefa 0.1 - Criar o repositório do painel]] (24/12/2026)
 - Direção: validar primeiro só com o celular; hardware depois
-- Decisões do painel (T1–T42) e do site (S1–S51) → [[Painel - Decisões técnicas]] · [[Site - Decisões técnicas]]
+- Decisões do painel (T1–T43) e do site (S1–S52) → [[Painel - Decisões técnicas]] · [[Site - Decisões técnicas]]
 - Cofre do Obsidian criado e organizado (22/12/2026)
 - Hospedagem do app de teste definida: Cloudflare Pages ([[T42 - Hospedagem do app de teste (PWA)|T42]])
 - Estudos de hardware (hipotéticos) → [[Kit celular como display]] · [[Nó sem fio do pneu]]
 
 ## Feito, aguardando revisão
 
+- [[Tarefa 0.3 - Projeto C++ no PlatformIO com ambiente de PC]] (a esteira da 0.4 confirma no push)
+- [[Tarefa 1.1 - Estrutura de dados do ponto de GPS e da sessão]]
+- [[Tarefa 1.2 - Horário]]
 - [[Tarefa 0.2 - Arquivo de regras pro agente (CLAUDE.md) do painel]]
 
 ## Em andamento
 
-- [[Tarefa 0.1 - Criar o repositório do painel]]: repositório privado criado (23/12/2026); falta o README curto
+- [[Tarefa 0.4 - Esteira de teste (CI)]]: falta colocar o `testes.yml` em `.github/workflows/` e ver passar no GitHub
+- [[Tarefa 1.3 - Fechar a volta e cadastrar o circuito]]: funciona simulado; falta a gravação real
+- Próxima: [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]], que depende do Ícaro ir pra pista
 
 ## A fazer
 
 
 **Etapa 0 — Preparação**
 
-- [[Tarefa 0.3 - Projeto C++ no PlatformIO com ambiente de PC]]
-- [[Tarefa 0.4 - Esteira de teste (CI)]]
 - [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]]
 
 **Etapa 1 — Núcleo do painel em C++ (sem hardware)**
 
-- [[Tarefa 1.1 - Estrutura de dados do ponto de GPS e da sessão]]
-- [[Tarefa 1.2 - Horário]]
-- [[Tarefa 1.3 - Fechar a volta e cadastrar o circuito]]
 - [[Tarefa 1.4 - Linha de largada e tempo de volta]]
 - [[Tarefa 1.5 - Numeração de circuito novo]]
 - [[Tarefa 1.6 - Contorno suavizado do circuito]]

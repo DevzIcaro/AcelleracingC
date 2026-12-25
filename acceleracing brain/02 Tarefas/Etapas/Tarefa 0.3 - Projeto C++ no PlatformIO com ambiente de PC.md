@@ -1,9 +1,9 @@
 ---
-tags: [tarefa, status/afazer]
+tags: [tarefa, status/revisao]
 ---
 # Tarefa 0.3 - Projeto C++ no PlatformIO com ambiente de PC
 
-**Etapa:** Etapa 0 — Preparação · **Status:** A fazer
+**Etapa:** Etapa 0 — Preparação · **Status:** Feito, aguardando confirmação no PC (24/12/2026). Arquivos: `platformio.ini` e `test/test_exemplo/test_main.cpp`. O teste foi compilado e rodou com o Unity, mas o `pio test -e native` não rodou aqui porque a rede bloqueou o registro do PlatformIO. Falta rodar no PC
 
 Projeto C++ no PlatformIO com ambiente de PC
 

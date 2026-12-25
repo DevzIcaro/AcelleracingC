@@ -1,9 +1,9 @@
 ---
-tags: [tarefa, status/afazer]
+tags: [tarefa, status/revisao]
 ---
 # Tarefa 1.2 - Horário
 
-**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** A fazer
+**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** Feito, aguardando revisão (24/12/2026). Arquivos: `lib/nucleo/src/horario.h`, `lib/nucleo/src/horario.cpp`, `test/test_horario/`
 
 Horário — [[T28 - Horário e fuso|T28]]
 
