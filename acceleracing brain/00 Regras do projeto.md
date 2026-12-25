@@ -8,7 +8,7 @@ Regras dadas pelo Ícaro. Valem pra qualquer IA que trabalhe no Acceleracing.
 - Só entra nos documentos de decisão o que o Ícaro aprovou. Sugestão fica em [[06 Sem decisão]] até ser aprovada.
 - Pode sugerir bibliotecas e ferramentas que somem ao projeto, sempre marcadas como sugestão.
 - Lembrar da LGPD ao longo do processo. Tudo o que for feito e tocar em dado pessoal passa por análise de LGPD e vai pros termos de uso → [[Rascunho dos termos de uso e privacidade]]
-- Design fica pra depois. Por enquanto, só o conceito estrutural.
+- Toda tela segue as [[00 Normas de tela]] (25/12/2026).
 - Ir devagar: o Ícaro está aprendendo (TypeScript nível júnior, C++ quase do zero).
 
 ## Instruções pra IA no desenvolvimento

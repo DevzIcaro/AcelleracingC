@@ -3,11 +3,18 @@
 #include <algorithm>
 #include <cmath>
 
+#include "caminho_fechado.h"
+
 namespace acceleracing {
 namespace {
 
 constexpr double RADIANOS_POR_GRAU = 3.14159265358979323846 / 180.0;
 constexpr double DISTANCIA_DA_LINHA_ATE_O_PONTO_A = 10.0;
+
+double rumoEmGraus(PosicaoMetros andado) {
+    const double rumo = std::atan2(andado.leste, andado.norte) / RADIANOS_POR_GRAU;
+    return rumo < 0.0 ? rumo + 360.0 : rumo;
+}
 
 }  // namespace
 
@@ -27,11 +34,33 @@ std::optional<LinhaDeLargada> linhaNoInicioDoTracado(const std::vector<PontoGps>
 
         // O rumo vai do ponto A até um pouco depois da linha. Com a linha no
         // meio desse trecho, ele sai certo mesmo se a pista fizer curva ali.
-        double rumo = std::atan2(andado.leste, andado.norte) / RADIANOS_POR_GRAU;
-        if (rumo < 0.0) rumo += 360.0;
-        return LinhaDeLargada{meioDaLinha->latitude, meioDaLinha->longitude, rumo};
+        return LinhaDeLargada{meioDaLinha->latitude, meioDaLinha->longitude,
+                              rumoEmGraus(andado)};
     }
     return std::nullopt;
+}
+
+std::optional<LinhaDeLargada> linhaNaFracaoDoTracado(const std::vector<PontoGps>& tracado,
+                                                     double fracao) {
+    if (tracado.size() < 2) return std::nullopt;
+
+    const PlanoLocal plano(tracado.front().latitude, tracado.front().longitude);
+    const CaminhoFechado caminho(plano, tracado);
+    // Precisa caber o trecho de antes e o de depois da linha.
+    if (caminho.total() < 4.0 * DISTANCIA_DA_LINHA_ATE_O_PONTO_A) return std::nullopt;
+
+    const double metros = fracao * caminho.total();
+    const PosicaoMetros antes = caminho.em(metros - DISTANCIA_DA_LINHA_ATE_O_PONTO_A);
+    const PosicaoMetros depois = caminho.em(metros + DISTANCIA_DA_LINHA_ATE_O_PONTO_A);
+    const PosicaoMetros meio = caminho.em(metros);
+    return LinhaDeLargada{plano.latitudeDe(meio), plano.longitudeDe(meio),
+                          rumoEmGraus(depois - antes)};
+}
+
+double fracaoDaLinhaNoTracado(const std::vector<PontoGps>& tracado, const LinhaDeLargada& linha) {
+    const PlanoLocal plano(tracado.front().latitude, tracado.front().longitude);
+    const CaminhoFechado caminho(plano, tracado);
+    return caminho.metrosAte(plano.paraMetros(linha.latitude, linha.longitude)) / caminho.total();
 }
 
 Cronometro::Cronometro(const LinhaDeLargada& linha, const AjustesDoCronometro& ajustes)

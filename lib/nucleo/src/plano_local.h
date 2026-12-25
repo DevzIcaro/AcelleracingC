@@ -39,6 +39,14 @@ public:
                 (latitude - latitudeOrigem_) * METROS_POR_GRAU};
     }
 
+    // Caminho de volta: de metros pra latitude e longitude.
+    double latitudeDe(PosicaoMetros posicao) const {
+        return latitudeOrigem_ + posicao.norte / METROS_POR_GRAU;
+    }
+    double longitudeDe(PosicaoMetros posicao) const {
+        return longitudeOrigem_ + posicao.leste / metrosPorGrauDeLongitude_;
+    }
+
 private:
     static constexpr double RADIANOS_POR_GRAU = 3.14159265358979323846 / 180.0;
     static constexpr double RAIO_DA_TERRA_METROS = 6371008.8;

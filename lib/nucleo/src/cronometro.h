@@ -28,6 +28,15 @@ struct LinhaDeLargada {
 // Devolve vazio se o traçado for curto demais.
 std::optional<LinhaDeLargada> linhaNoInicioDoTracado(const std::vector<PontoGps>& tracado);
 
+// Linha em qualquer lugar do circuito, pro piloto corrigir a largada (T24, T44).
+// A fração vai de 0 (ponto A) a 1 (uma volta inteira, de novo no ponto A).
+std::optional<LinhaDeLargada> linhaNaFracaoDoTracado(const std::vector<PontoGps>& tracado,
+                                                     double fracao);
+
+// O contrário: em que parte do circuito a linha está, de 0 a 1.
+// O traçado não pode estar vazio.
+double fracaoDaLinhaNoTracado(const std::vector<PontoGps>& tracado, const LinhaDeLargada& linha);
+
 // Valores iniciais, acertados com circuitos simulados.
 // Precisam ser conferidos com gravações reais (tarefa 0.5).
 struct AjustesDoCronometro {
@@ -53,6 +62,9 @@ public:
 
     // 0 antes de cruzar a linha pela primeira vez; depois 1, 2, 3...
     int voltaAtual() const { return voltaAtual_; }
+
+    // Hora em que a volta atual começou. Vazio antes da primeira passagem.
+    std::optional<std::int64_t> inicioDaVoltaMs() const { return inicioDaVoltaMs_; }
 
     // Tempos de todas as voltas completas, em milissegundos, na ordem.
     const std::vector<std::int64_t>& temposMs() const { return temposMs_; }

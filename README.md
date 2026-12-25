@@ -12,6 +12,8 @@ Sistema de telemetria de kart. Repositório único (monólito) do sistema em C++
   - `02 Tarefas/Tarefas.md` — ordem de desenvolvimento.
 - `platformio.ini` — configuração do PlatformIO.
 - `lib/nucleo/` — núcleo em C++: só a lógica, sem depender de aparelho (T32).
+- `alvos/pwa/` — liga o núcleo ao navegador. `compilar.sh` gera os arquivos `app/nucleo.*`.
+- `app/` — app de teste do celular (PWA, T38). É a pasta que o Cloudflare Pages publica (T42).
 - `lib/simulador/` — GPS simulado, usado só nos testes.
 - `test/` — testes automáticos, uma pasta por assunto.
 - `.github/workflows/` — esteira que roda os testes no GitHub a cada push (T31).

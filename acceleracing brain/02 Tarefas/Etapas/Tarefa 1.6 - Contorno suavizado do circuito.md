@@ -1,9 +1,9 @@
 ---
-tags: [tarefa, status/afazer]
+tags: [tarefa, status/revisao]
 ---
 # Tarefa 1.6 - Contorno suavizado do circuito
 
-**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** A fazer
+**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** Feito, aguardando revisão (25/12/2026). O contorno já aparece no mapa do app. A conferência no arquivo CSV entra na 1.9, quando ele existir
 
 Contorno suavizado do circuito — [[T13 - Pontos do GPS no arquivo|T13]]
 

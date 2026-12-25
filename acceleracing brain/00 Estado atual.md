@@ -1,6 +1,6 @@
 # Estado atual
 
-Primeira nota a ler em qualquer sessão. Atualizada em 24/12/2026.
+Primeira nota a ler em qualquer sessão. Atualizada em 25/12/2026.
 
 ## Onde o projeto está
 
@@ -18,13 +18,14 @@ Primeira nota a ler em qualquer sessão. Atualizada em 24/12/2026.
 - T41: ferramentas aprovadas: PlatformIO (com ambiente native), Unity, GitHub Actions, Emscripten.
 - T42: app de teste hospedado no Cloudflare Pages.
 - S52 (24/12/2026): selos de confiança no site, "lacrada (placa)" e "assinada (celular)". XP do celular ainda em aberto.
-- T44 (25/12/2026): em circuito novo a largada é posicionada sozinha, com aviso pro piloto corrigir quando a volta fecha.
+- T44 (25/12/2026): em circuito novo a largada é posicionada sozinha, e o circuito já aparece com o ajuste dela assim que a volta fecha.
 - T43 (24/12/2026): o lacre vira assinatura digital com chave própria de cada aparelho (celular e placa), no lugar do HMAC.
 - CLAUDE.md escrito na raiz do repositório (22/12/2026).
 - Agentes aprovados: orquestrador, codificador e supervisor → [[00 Regras do projeto]]
 - Decisões aprovadas do site: S1 a S51 → [[Site - Decisões técnicas]]
 - Ordem de trabalho: [[Tarefas]] (etapas 0 a 6).
 - Regras de trabalho pra IA: [[00 Regras do projeto]]
+- Normas de toda tela (fluidez, ícones, cores, gamificação): [[00 Normas de tela]]
 
 ## Feito
 
@@ -50,9 +51,9 @@ Primeiro na cidade, num mini circuito. Kartódromo em breve.
 
 ## Próximo
 
-1. Colocar o `testes.yml` em `.github/workflows/`, commit e push; ver a esteira passar no GitHub. Isso confirma a 0.3 e a 0.4.
-2. [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]]: gravar voltas reais. As tarefas 1.3 e 1.4 dependem dessa gravação.
-3. Ícaro revisar as tarefas 1.1 e 1.2 (código em `lib/nucleo/`).
+1. Ligar o Cloudflare Pages na pasta `app/` ([[Tarefa 2.6 - Hospedar com HTTPS]]) e abrir o app de teste no celular.
+2. Testar na cidade e salvar a gravação ([[Tarefa 0.5 - Gravar dados reais de GPS pra teste]]). Isso fecha a 1.3, a 1.4 e a 2.3.
+3. Seguir a ordem: [[Tarefa 1.7 - Cadastros em tabela]] (1.5 e 1.6 prontas, aguardando revisão).
 4. Pergunta aberta que resta: mínimo do site (etapa 3).
 
 ## Pendente / sem decisão

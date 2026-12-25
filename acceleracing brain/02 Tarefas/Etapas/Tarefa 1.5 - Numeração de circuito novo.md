@@ -1,9 +1,9 @@
 ---
-tags: [tarefa, status/afazer]
+tags: [tarefa, status/revisao]
 ---
 # Tarefa 1.5 - Numeração de circuito novo
 
-**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** A fazer
+**Etapa:** Etapa 1 — Núcleo do painel em C++ (sem hardware) · **Status:** Feito, aguardando revisão (25/12/2026)
 
 Numeração de circuito novo — [[T14 - Pista nova e nome do circuito|T14]]
 

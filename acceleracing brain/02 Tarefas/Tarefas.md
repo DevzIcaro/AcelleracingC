@@ -120,7 +120,7 @@ Pronto quando: dá pra montar a sessão no celular.
 
 **2.3 GPS do celular ligado ao núcleo**
 Os pontos do GPS do telefone entram no núcleo; a tela mostra volta atual, última e melhor.
-Quando a volta fechar num circuito novo, a tela avisa o piloto pra posicionar a largada (T44).
+Quando a volta fechar num circuito novo, a tela já mostra o circuito com o ajuste da largada (T44).
 Pronto quando: andando com o celular, as voltas fecham.
 
 **2.4 Encerrar e salvar o CSV**

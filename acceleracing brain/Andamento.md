@@ -19,6 +19,9 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 - [[Tarefa 0.3 - Projeto C++ no PlatformIO com ambiente de PC]] (a esteira da 0.4 confirma no push)
 - [[Tarefa 1.1 - Estrutura de dados do ponto de GPS e da sessão]]
 - [[Tarefa 1.2 - Horário]]
+- [[Tarefa 1.5 - Numeração de circuito novo]]
+- [[Tarefa 1.6 - Contorno suavizado do circuito]]
+- [[Tarefa 2.1 - Compilar o núcleo pro navegador]]
 - [[Tarefa 0.2 - Arquivo de regras pro agente (CLAUDE.md) do painel]]
 
 ## Em andamento
@@ -26,6 +29,9 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 - [[Tarefa 0.4 - Esteira de teste (CI)]]: arquivo no lugar e com commit; falta ver passar na aba Actions
 - [[Tarefa 1.3 - Fechar a volta e cadastrar o circuito]]: funciona simulado; falta a gravação real
 - [[Tarefa 1.4 - Linha de largada e tempo de volta]]: funciona simulado; falta a gravação real
+- [[Tarefa 2.3 - GPS do celular ligado ao núcleo]]: telas com ícones, mapa e ajuste da largada prontas; falta testar andando
+- [[Tarefa 1.11 - Corrigir a largada e recalcular]]: já funciona na sessão aberta; falta nas sessões salvas
+- Depende do Ícaro: ligar o Cloudflare Pages ([[Tarefa 2.6 - Hospedar com HTTPS]])
 - Próxima: [[Tarefa 0.5 - Gravar dados reais de GPS pra teste]], que depende do Ícaro ir pra pista
 
 ## A fazer
@@ -37,20 +43,15 @@ Visão do que está feito, em andamento e por fazer. Atualizada a cada tarefa.
 
 **Etapa 1 — Núcleo do painel em C++ (sem hardware)**
 
-- [[Tarefa 1.5 - Numeração de circuito novo]]
-- [[Tarefa 1.6 - Contorno suavizado do circuito]]
 - [[Tarefa 1.7 - Cadastros em tabela]]
 - [[Tarefa 1.8 - Entrada da sessão]]
 - [[Tarefa 1.9 - Gravar o CSV]]
 - [[Tarefa 1.10 - Lacre do CSV (HMAC)]]
-- [[Tarefa 1.11 - Corrigir a largada e recalcular]]
 - [[Tarefa 1.12 - Circuito inverso]]
 
 **Etapa 2 — App de teste no celular (T30)**
 
-- [[Tarefa 2.1 - Compilar o núcleo pro navegador]]
 - [[Tarefa 2.2 - Tela de nova sessão]]
-- [[Tarefa 2.3 - GPS do celular ligado ao núcleo]]
 - [[Tarefa 2.4 - Encerrar e salvar o CSV]]
 - [[Tarefa 2.5 - Instalável e offline (PWA)]]
 - [[Tarefa 2.6 - Hospedar com HTTPS]]
